@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Quinta Estrella | Estudio Fotográfico</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  /* ================= MATERIAL DESIGN TOKENS ================= */
+  :root{
+    --md-surface:#121212;
+    --md-surface-1:#1e1e1e;
+    --md-surface-2:#242424;
+    --md-surface-3:#2c2c2c;
+    --md-on-surface:#e6e6e6;
+    --md-on-surface-medium:#b0b0b0;
+    --md-on-surface-disabled:#6f6f6f;
+    --md-outline:#3a3a3a;
+    --md-primary:#f2c200;
+    --md-on-primary:#1a1500;
+    --md-primary-hover:#d9ae00;
+    --md-whatsapp:#25d366;
+    --md-on-whatsapp:#06170d;
+    --md-elevation-1:0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
+    --md-elevation-2:0 3px 6px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+    --md-elevation-4:0 6px 12px rgba(0,0,0,.5), 0 4px 8px rgba(0,0,0,.35);
+    --md-radius:4px;
+    --md-radius-lg:8px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--md-surface);
+    color:var(--md-on-surface);
+    font-family:'Roboto', 'Segoe UI', Arial, sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:.25px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ================= APP BAR ================= */
+  .app-bar{
+    background:var(--md-surface-1);
+    box-shadow:var(--md-elevation-2);
+    padding:28px 20px 22px;
+    text-align:center;
+    position:relative;
+    z-index:10;
+  }
+
+  .marca{
+    font-family:'Segoe Script', 'Brush Script MT', cursive;
+    font-size:2.6rem;
+    font-weight:400;
+    color:var(--md-on-surface);
+    line-height:1.2;
+  }
+
+  .marca span{color:var(--md-primary);}
+
+  .subtitulo{
+    margin-top:10px;
+    font-size:.72rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--md-on-surface-medium);
+    font-weight:400;
+  }
+
+  /* ================= MAIN ================= */
+  main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:40px 20px 60px;
+  }
+
+  .contenedor{
+    width:100%;
+    max-width:960px;
+  }
+
+  /* ================= MENÚ ================= */
+  .menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:16px;
+  }
+
+  .card-opcion{
+    background:var(--md-surface-2);
+    border-radius:var(--md-radius-lg);
+    box-shadow:var(--md-elevation-1);
+    padding:32px 16px 26px;
+    text-align:center;
+    cursor:pointer;
+    transition:box-shadow .3s cubic-bezier(.4,0,.2,1), transform .3s cubic-bezier(.4,0,.2,1), background .3s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    border:none;
+    color:inherit;
+    font-family:inherit;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .card-opcion:hover{
+    background:var(--md-surface-3);
+    box-shadow:var(--md-elevation-4);
+    transform:translateY(-2px);
+  }
+
+  .card-opcion:active{
+    transform:translateY(0);
+    box-shadow:var(--md-elevation-2);
+  }
+
+  .card-opcion .icono{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:rgba(242,194,0,.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--md-primary);
+    font-size:1.5rem;
+  }
+
+  .card-opcion .icono svg{
+    width:26px;
+    height:26px;
+    fill:var(--md-primary);
+  }
+
+  .card-opcion .titulo{
+    font-size:.95rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--md-on-surface);
+  }
+
+  .card-opcion .flecha{
+    font-size:.7rem;
+    letter-spacing:1.5px;
+    color:var(--md-on-surface-medium);
+    text-transform:uppercase;
+    transition:color .3s;
+  }
+
+  .card-opcion:hover .flecha{color:var(--md-primary);}
+
+  /* ================= VISTA SERVICIO ================= */
+  .vista-servicio{display:none;}
+
+  .vista-servicio.activa{display:block; animation:aparecer .35s cubic-bezier(.4,0,.2,1);}
+
+  @keyframes aparecer{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .btn-volver{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:transparent;
+    border:none;
+    color:var(--md-primary);
+    padding:8px 12px 8px 4px;
+    font-size:.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:500;
+    cursor:pointer;
+    font-family:inherit;
+    border-radius:var(--md-radius);
+    transition:background .25s;
+    margin-bottom:20px;
+  }
+
+  .btn-volver:hover{background:rgba(242,194,0,.08);}
+
+  .btn-volver .material-icons{font-size:1.15rem;}
+
+  .servicio-cabecera{
+    padding:0 0 0 20px;
+    border-left:3px solid var(--md-primary);
+    margin-bottom:28px;
+  }
+
+  .servicio-cabecera h2{
+    font-size:1.7rem;
+    font-weight:400;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+
+  .servicio-cabecera p{
+    color:var(--md-on-surface-medium);
+    font-size:.92rem;
+    line-height:1.6;
+    max-width:640px;
+  }
+
+  /* ================= CARD CUERPO ================= */
+  .card{
+    background:var(--md-surface-2);
+    border-radius:var(--md-radius-lg);
+    box-shadow:var(--md-elevation-1);
+    padding:28px;
+    margin-bottom:20px;
+  }
+
+  .card h3{
+    font-size:.75rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--md-primary);
+    margin-bottom:16px;
+    font-weight:500;
+  }
+
+  .card p{
+    color:var(--md-on-surface-medium);
+    line-height:1.7;
+    font-size:.9rem;
+    margin-bottom:18px;
+  }
+
+  .card p:last-child{margin-bottom:0;}
+
+  .lista-servicios{
+    list-style:none;
+    margin-bottom:18px;
+  }
+
+  .lista-servicios li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--md-outline);
+    color:var(--md-on-surface-medium);
+    font-size:.88rem;
+  }
+
+  .lista-servicios li:last-child{border-bottom:none;}
+
+  .lista-servicios li .material-icons{
+    font-size:1.1rem;
+    color:var(--md-primary);
+    margin-top:1px;
+    flex-shrink:0;
+  }
+
+  /* ================= BOTONES ================= */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:var(--md-radius);
+    padding:12px 22px;
+    font-family:inherit;
+    font-size:.78rem;
+    font-weight:500;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .25s, box-shadow .25s, filter .25s;
+    box-shadow:var(--md-elevation-1);
+  }
+
+  .btn:active{box-shadow:var(--md-elevation-2);}
+
+  .btn-primary{
+    background:var(--md-primary);
+    color:var(--md-on-primary);
+  }
+
+  .btn-primary:hover{background:var(--md-primary-hover);}
+
+  .btn-outline{
+    background:transparent;
+    color:var(--md-primary);
+    box-shadow:none;
+    border:1px solid var(--md-primary);
+  }
+
+  .btn-outline:hover{background:rgba(242,194,0,.08);}
+
+  .btn-text{
+    background:transparent;
+    color:var(--md-primary);
+    box-shadow:none;
+    padding:8px 12px;
+  }
+
+  .btn-text:hover{background:rgba(242,194,0,.08);}
+
+  .btn-whatsapp{
+    background:var(--md-whatsapp);
+    color:var(--md-on-whatsapp);
+    font-weight:700;
+    box-shadow:var(--md-elevation-2);
+    margin-top:20px;
+  }
+
+  .btn-whatsapp:hover{filter:brightness(1.08);}
+
+  .btn-whatsapp svg{
+    width:18px;
+    height:18px;
+    fill:var(--md-on-whatsapp);
+  }
+
+  .btn .material-icons{font-size:1.15rem;}
+
+  /* ================= COTIZADOR ================= */
+  .cotizador{
+    background:var(--md-surface-2);
+    border-radius:var(--md-radius-lg);
+    box-shadow:var(--md-elevation-1);
+    padding:28px;
+    margin-top:20px;
+  }
+
+  .cotizador > h3{
+    font-size:.75rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--md-primary);
+    margin-bottom:22px;
+    font-weight:500;
+  }
+
+  /* ---- campos tipo filled text field ---- */
+  .field{
+    position:relative;
+    margin-bottom:24px;
+  }
+
+  .field label{
+    display:block;
+    font-size:.72rem;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--md-on-surface-medium);
+    margin-bottom:6px;
+    font-weight:500;
+  }
+
+  .field input,
+  .field select{
+    width:100%;
+    background:var(--md-surface-3);
+    border:none;
+    border-bottom:2px solid var(--md-outline);
+    border-radius:var(--md-radius) var(--md-radius) 0 0;
+    color:var(--md-on-surface);
+    padding:14px 12px;
+    font-family:inherit;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .25s, background .25s;
+  }
+
+  .field input:focus,
+  .field select:focus{
+    border-bottom-color:var(--md-primary);
+    background:#303030;
+  }
+
+  .field select{
+    appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%23b0b0b0'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 10px center;
+    padding-right:36px;
+  }
+
+  .field .hint{
+    display:block;
+    margin-top:6px;
+    font-size:.72rem;
+    color:var(--md-on-surface-disabled);
+    letter-spacing:.3px;
+  }
+
+  /* ---- checkbox material ---- */
+  .check-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 4px;
+    margin-bottom:8px;
+    cursor:pointer;
+    user-select:none;
+    border-radius:var(--md-radius);
+    transition:background .2s;
+  }
+
+  .check-row:hover{background:rgba(255,255,255,.03);}
+
+  .check-row input{
+    appearance:none;
+    width:18px;
+    height:18px;
+    border:2px solid var(--md-on-surface-medium);
+    border-radius:2px;
+    background:transparent;
+    cursor:pointer;
+    position:relative;
+    flex-shrink:0;
+    transition:all .2s;
+  }
+
+  .check-row input:checked{
+    background:var(--md-primary);
+    border-color:var(--md-primary);
+  }
+
+  .check-row input:checked::after{
+    content:'✓';
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-52%);
+    color:var(--md-on-primary);
+    font-size:.75rem;
+    font-weight:700;
+  }
+
+  .check-row span{
+    font-size:.85rem;
+    color:var(--md-on-surface);
+    letter-spacing:.3px;
+  }
+
+  /* ---- panel impresiones ---- */
+  .panel-impresion{
+    display:none;
+    margin-top:8px;
+    padding:20px;
+    background:var(--md-surface);
+    border-radius:var(--md-radius-lg);
+    border:1px solid var(--md-outline);
+  }
+
+  .panel-impresion.activo{display:block;}
+
+  .fila-item{
+    display:grid;
+    grid-template-columns:1fr 1fr 110px;
+    gap:14px;
+    align-items:end;
+  }
+
+  .fila-item .field{margin-bottom:0;}
+
+  .btn-agregar{
+    margin-top:16px;
+  }
+
+  /* ---- lista de items ---- */
+  .lista-items{
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .item-impresion{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:var(--md-surface-3);
+    border-radius:var(--md-radius);
+    padding:12px 14px;
+    box-shadow:var(--md-elevation-1);
+    animation:aparecer .25s ease;
+  }
+
+  .item-impresion .desc{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    font-size:.85rem;
+    color:var(--md-on-surface);
+  }
+
+  .item-impresion .desc small{
+    color:var(--md-on-surface-medium);
+    font-size:.72rem;
+  }
+
+  .item-impresion .precio{
+    color:var(--md-primary);
+    font-weight:600;
+    font-size:.85rem;
+    white-space:nowrap;
+  }
+
+  .item-impresion .btn-eliminar{
+    background:transparent;
+    border:none;
+    color:var(--md-on-surface-medium);
+    cursor:pointer;
+    padding:6px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .2s, color .2s;
+    flex-shrink:0;
+  }
+
+  .item-impresion .btn-eliminar:hover{
+    background:rgba(255,80,80,.12);
+    color:#ff6b6b;
+  }
+
+  .item-impresion .btn-eliminar .material-icons{font-size:1.15rem;}
+
+  .vacio{
+    margin-top:18px;
+    font-size:.8rem;
+    color:var(--md-on-surface-disabled);
+    font-style:italic;
+  }
+
+  /* ---- resumen ---- */
+  .resumen{
+    margin-top:24px;
+    padding:22px;
+    background:var(--md-surface);
+    border-radius:var(--md-radius-lg);
+    border-left:4px solid var(--md-primary);
+    box-shadow:var(--md-elevation-1);
+  }
+
+  .resumen-linea{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:7px 0;
+    font-size:.88rem;
+    color:var(--md-on-surface-medium);
+    gap:16px;
+  }
+
+  .resumen-linea strong{color:var(--md-on-surface); font-weight:500;}
+
+  .resumen-linea .valor{color:var(--md-primary); font-weight:600; white-space:nowrap;}
+
+  .resumen-total{
+    margin-top:12px;
+    padding-top:14px;
+    border-top:1px solid var(--md-outline);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:.9rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+
+  .resumen-total .valor{
+    color:var(--md-primary);
+    font-size:1.15rem;
+    font-weight:700;
+    text-align:right;
+  }
+
+  .nota-moneda{
+    margin-top:10px;
+    font-size:.7rem;
+    color:var(--md-on-surface-disabled);
+    letter-spacing:.3px;
+  }
+
+  /* ================= FOOTER ================= */
+  footer{
+    text-align:center;
+    padding:24px 20px;
+    border-top:1px solid var(--md-outline);
+    color:var(--md-on-surface-medium);
+    font-size:.72rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    background:var(--md-surface-1);
+  }
+
+  footer span{color:var(--md-primary);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:640px){
+    .marca{font-size:1.9rem;}
+    .subtitulo{font-size:.65rem; letter-spacing:3px;}
+    .menu{grid-template-columns:1fr 1fr; gap:12px;}
+    .card-opcion{padding:24px 10px 20px;}
+    .card{padding:20px;}
+    .cotizador{padding:20px;}
+    .servicio-cabecera h2{font-size:1.3rem;}
+    .fila-item{grid-template-columns:1fr 1fr;}
+    .fila-item .field.cantidad{grid-column:span 2;}
+    .resumen-total{flex-direction:column; align-items:flex-start; gap:6px;}
+    .resumen-total .valor{text-align:left;}
+  }
+
+  @media (max-width:380px){
+    .menu{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- APP BAR -->
+  <header class="app-bar">
+    <h1 class="marca">La Quinta <span>Estrella</span></h1>
+    <p class="subtitulo">Estudio Fotográfico</p>
+  </header>
+
+  <main>
+    <div class="contenedor">
+
+      <!-- MENÚ PRINCIPAL -->
+      <div class="menu" id="menu">
+        <button class="card-opcion" data-servicio="artisticas">
+          <div class="icono">✦</div>
+          <div class="titulo">Fotos Artísticas</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+
+        <button class="card-opcion" data-servicio="quinces">
+          <div class="icono">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 18h20l-1.5-9-4.5 4-4-7-4 7-4.5-4L2 18zm0 2h20v2H2v-2z"/>
+            </svg>
+          </div>
+          <div class="titulo">Quinces</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+
+        <button class="card-opcion" data-servicio="bodas">
+          <div class="icono">♡</div>
+          <div class="titulo">Bodas</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+
+        <button class="card-opcion" data-servicio="eventos">
+          <div class="icono">✧</div>
+          <div class="titulo">Eventos</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+
+        <button class="card-opcion" data-servicio="ninos">
+          <div class="icono">☺</div>
+          <div class="titulo">Niños</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+
+        <button class="card-opcion" data-servicio="embarazadas">
+          <div class="icono">❦</div>
+          <div class="titulo">Embarazadas</div>
+          <div class="flecha">Ver más →</div>
+        </button>
+      </div>
+
+      <!-- VISTA SERVICIO -->
+      <div class="vista-servicio" id="vistaServicio">
+        <button class="btn-volver" id="btnVolver">
+          <span class="material-icons">arrow_back</span> Volver al inicio
+        </button>
+        <div class="servicio-cabecera">
+          <h2 id="servicioTitulo"></h2>
+          <p id="servicioDescripcion"></p>
+        </div>
+        <div id="servicioCuerpo"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    © <span>La Quinta Estrella</span>
+  </footer>
+
+<script>
+  /* ================= DATOS ================= */
+  const WHATSAPP = '5353373381';
+  const PRECIO_FOTO_CUP = 1000;
+
+  const IMPRESION = {
+    Papel: {
+      '8x10': 1.50,
+      '8x12': 2.00,
+      '10x15': 3.00,
+      '12x18': 5.00,
+      '16x24': 8.00,
+      '24x36': 14.00
+    },
+    Lienzos: {
+      '12x18': 6.00,
+      '16x24': 8.00,
+      '24x36': 13.00,
+      '32x48': 18.00,
+      '36x54': 22.00,
+      '40x58': 25.00
+    },
+    Lonas: {
+      '12x18': 8.00,
+      '16x24': 10.00,
+      '24x36': 15.00,
+      '32x48': 22.00,
+      '36x54': 25.00,
+      '40x58': 28.00
+    }
+  };
+
+  const servicios = {
+    artisticas: {
+      titulo: 'Fotos Artísticas',
+      descripcion: 'Sesiones conceptuales y creativas donde la luz, el color y la emoción se combinan para crear imágenes únicas con identidad propia.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Sesión personalizada en estudio o locación</li>
+            <li><span class="material-icons">check</span> Dirección de pose y estilismo</li>
+            <li><span class="material-icons">check</span> Selección y edición profesional de las mejores tomas</li>
+            <li><span class="material-icons">check</span> Galería digital privada para descarga</li>
+            <li><span class="material-icons">check</span> Opción de impresiones fine art</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Artistas, modelos, marcas personales o cualquier persona que quiera retratarse desde una mirada creativa y conceptual.</p>
+        </div>
+      `,
+      cotizador: true
+    },
+    quinces: {
+      titulo: 'Quinces',
+      descripcion: 'La celebración de los 15 años merece un recuerdo eterno. Cobertura completa y sesiones previas para que cada momento brille.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Sesión previa de fotos (book de quinceañera)</li>
+            <li><span class="material-icons">check</span> Cobertura fotográfica completa de la fiesta</li>
+            <li><span class="material-icons">check</span> Edición profesional y retoque selectivo</li>
+            <li><span class="material-icons">check</span> Galería digital para compartir con familiares</li>
+            <li><span class="material-icons">check</span> Álbum impreso opcional</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Quinceañeras que buscan un recuerdo elegante, natural y lleno de emoción, con atención personalizada en cada detalle.</p>
+        </div>
+      `,
+      cotizador: true
+    },
+    bodas: {
+      titulo: 'Bodas',
+      descripcion: 'Documentamos tu historia de amor con un enfoque natural y emotivo, capturando los instantes que perduran para siempre.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Sesión de compromiso o pre-boda</li>
+            <li><span class="material-icons">check</span> Cobertura completa del día de la boda</li>
+            <li><span class="material-icons">check</span> Segundo fotógrafo opcional</li>
+            <li><span class="material-icons">check</span> Edición profesional con estilo cinematográfico</li>
+            <li><span class="material-icons">check</span> Galería digital y opción de álbum premium</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Parejas que desean revivir su día especial con imágenes auténticas, llenas de luz y emoción, sin poses forzadas.</p>
+        </div>
+      `,
+      cotizador: true
+    },
+    eventos: {
+      titulo: 'Eventos',
+      descripcion: 'Cubrimos todo tipo de celebraciones y eventos sociales o corporativos, con mirada atenta a los detalles y a la energía del momento.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Cobertura fotográfica del evento</li>
+            <li><span class="material-icons">check</span> Registro de momentos clave y ambientación</li>
+            <li><span class="material-icons">check</span> Edición profesional de las imágenes</li>
+            <li><span class="material-icons">check</span> Entrega digital rápida</li>
+            <li><span class="material-icons">check</span> Galería privada para invitados</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Cumpleaños, aniversarios, eventos corporativos, lanzamientos y celebraciones que merecen ser recordadas con calidad profesional.</p>
+          <a href="#" class="btn btn-primary">Solicitar cotización</a>
+        </div>
+      `,
+      cotizador: false
+    },
+    ninos: {
+      titulo: 'Niños',
+      descripcion: 'Sesiones infantiles llenas de espontaneidad y ternura, capturando la esencia y la alegría de cada etapa de la infancia.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Sesión en estudio o locación adaptada a la edad</li>
+            <li><span class="material-icons">check</span> Ambientación y utilería temática</li>
+            <li><span class="material-icons">check</span> Dirección lúdica para lograr expresiones naturales</li>
+            <li><span class="material-icons">check</span> Edición profesional y retoque selectivo</li>
+            <li><span class="material-icons">check</span> Galería digital privada para descarga</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Cumpleaños, sesiones de crecimiento, recuerdos familiares o cualquier momento especial de los más pequeños del hogar.</p>
+        </div>
+      `,
+      cotizador: true
+    },
+    embarazadas: {
+      titulo: 'Embarazadas',
+      descripcion: 'Retratos íntimos y elegantes que celebran la maternidad y la belleza de esta etapa tan especial.',
+      cuerpo: `
+        <div class="card">
+          <h3>¿Qué incluye?</h3>
+          <ul class="lista-servicios">
+            <li><span class="material-icons">check</span> Sesión en estudio o locación natural</li>
+            <li><span class="material-icons">check</span> Asesoría de vestuario y estilismo</li>
+            <li><span class="material-icons">check</span> Dirección de pose suave y natural</li>
+            <li><span class="material-icons">check</span> Edición profesional con acabado delicado</li>
+            <li><span class="material-icons">check</span> Galería digital privada para descarga</li>
+          </ul>
+          <h3>Ideal para</h3>
+          <p>Futuras mamás que desean conservar un recuerdo íntimo y luminoso de su embarazo, solas o en pareja.</p>
+        </div>
+      `,
+      cotizador: true
+    }
+  };
+
+  /* ================= UTILIDADES ================= */
+  function formatoCup(n){
+    return n.toLocaleString('es-CU') + ' CUP';
+  }
+
+  function formatoUsd(n){
+    return n.toFixed(2) + ' USD';
+  }
+
+  /* ================= RENDER COTIZADOR ================= */
+  function construirCotizador(clave){
+    const opcionesMaterial = Object.keys(IMPRESION).map(m =>
+      `<option value="${m}">${m}</option>`
+    ).join('');
+
+    return `
+      <div class="cotizador" data-clave="${clave}">
+        <h3>Cotiza tu sesión</h3>
+
+        <div class="field">
+          <label for="cant-${clave}">Cantidad de fotos digitales</label>
+          <input type="number" id="cant-${clave}" class="in-cantidad" min="0" step="1" value="0" placeholder="0">
+          <span class="hint">Cada foto digital cuesta ${formatoCup(PRECIO_FOTO_CUP)}.</span>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" class="in-impresion">
+          <span>¿Deseas añadir impresiones al pedido? (opcional)</span>
+        </label>
+
+        <div class="panel-impresion">
+          <div class="fila-item">
+            <div class="field">
+              <label>Material</label>
+              <select class="in-material">${opcionesMaterial}</select>
+            </div>
+            <div class="field">
+              <label>Tamaño</label>
+              <select class="in-tamano"></select>
+            </div>
+            <div class="field cantidad">
+              <label>Cantidad</label>
+              <input type="number" class="in-cant-imp" min="1" step="1" value="1">
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-agregar">
+            <span class="material-icons">add</span> Añadir al pedido
+          </button>
+        </div>
+
+        <div class="lista-items"></div>
+        <div class="vacio">Aún no has añadido impresiones.</div>
+
+        <div class="resumen">
+          <div class="resumen-linea">
+            <span>Fotos digitales</span>
+            <strong class="out-digitales">0 CUP</strong>
+          </div>
+          <div class="resumen-linea">
+            <span>Impresiones</span>
+            <strong class="out-impresiones">0.00 USD</strong>
+          </div>
+          <div class="resumen-total">
+            <span>Total estimado</span>
+            <span class="valor out-total">0 CUP + 0.00 USD</span>
+          </div>
+          <p class="nota-moneda">Las fotos digitales se cobran en CUP y las impresiones en USD, de forma independiente.</p>
+        </div>
+
+        <a href="#" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.57.13-.17.25-.66.81-.81.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.3.37-.45.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.57-1.37-.78-1.88-.21-.49-.42-.42-.57-.43l-.49-.01c-.17 0-.45.06-.68.31-.23.25-.89.87-.89 2.12 0 1.25.91 2.46 1.04 2.63.12.17 1.79 2.73 4.34 3.83.61.26 1.08.42 1.45.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+          </svg>
+          Pedir por WhatsApp
+        </a>
+      </div>
+    `;
+  }
+
+  /* ================= LÓGICA COTIZADOR ================= */
+  function inicializarCotizador(contenedor, tituloServicio){
+    const inCantidad = contenedor.querySelector('.in-cantidad');
+    const inImpresion = contenedor.querySelector('.in-impresion');
+    const panel = contenedor.querySelector('.panel-impresion');
+    const inMaterial = contenedor.querySelector('.in-material');
+    const inTamano = contenedor.querySelector('.in-tamano');
+    const inCantImp = contenedor.querySelector('.in-cant-imp');
+    const btnAgregar = contenedor.querySelector('.btn-agregar');
+    const listaItems = contenedor.querySelector('.lista-items');
+    const vacio = contenedor.querySelector('.vacio');
+    const outDigitales = contenedor.querySelector('.out-digitales');
+    const outImpresiones = contenedor.querySelector('.out-impresiones');
+    const outTotal = contenedor.querySelector('.out-total');
+    const btnWa = contenedor.querySelector('.btn-whatsapp');
+
+    let items = []; // {material, tamano, cantidad, precioUnit}
+
+    function poblarTamanos(){
+      const material = inMaterial.value;
+      const tamanos = Object.keys(IMPRESION[material]);
+      inTamano.innerHTML = tamanos.map(tam =>
+        `<option value="${tam}">${tam} — ${IMPRESION[material][tam].toFixed(2)} USD</option>`
+      ).join('');
+    }
+
+    function precioUnitario(material, tamano){
+      return IMPRESION[material]?.[tamano] ?? 0;
+    }
+
+    function renderItems(){
+      listaItems.innerHTML = items.map((it, idx) => {
+        const subtotal = it.cantidad * it.precioUnit;
+        return `
+          <div class="item-impresion" data-idx="${idx}">
+            <div class="desc">
+              <span>${it.cantidad} × ${it.material} ${it.tamano}</span>
+              <small>${it.precioUnit.toFixed(2)} USD c/u</small>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="precio">${subtotal.toFixed(2)} USD</span>
+              <button type="button" class="btn-eliminar" title="Eliminar">
+                <span class="material-icons">delete_outline</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      vacio.style.display = items.length ? 'none' : 'block';
+
+      listaItems.querySelectorAll('.btn-eliminar').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = parseInt(e.target.closest('.item-impresion').dataset.idx);
+          items.splice(idx, 1);
+          renderItems();
+          calcular();
+        });
+      });
+    }
+
+    function calcular(){
+      const cantFotos = Math.max(0, parseInt(inCantidad.value) || 0);
+      const totalCup = cantFotos * PRECIO_FOTO_CUP;
+      const totalUsd = items.reduce((acc, it) => acc + it.cantidad * it.precioUnit, 0);
+
+      outDigitales.textContent = formatoCup(totalCup);
+      outImpresiones.textContent = formatoUsd(totalUsd);
+      outTotal.textContent = `${formatoCup(totalCup)} + ${formatoUsd(totalUsd)}`;
+
+      // Mensaje WhatsApp
+      let msg = `Hola, soy cliente de La Quinta Estrella. Quiero cotizar una sesión de *${tituloServicio}*.%0A`;
+      msg += `%0A• Fotos digitales: ${cantFotos} (${formatoCup(totalCup)})`;
+      if(items.length){
+        msg += `%0A• Impresiones:`;
+        items.forEach(it => {
+          const sub = it.cantidad * it.precioUnit;
+          msg += `%0A  - ${it.cantidad} × ${it.material} ${it.tamano} = ${sub.toFixed(2)} USD`;
+        });
+        msg += `%0A  Total impresiones: ${formatoUsd(totalUsd)}`;
+      } else {
+        msg += `%0A• Impresiones: no`;
+      }
+      msg += `%0A%0ATotal estimado: ${formatoCup(totalCup)} + ${formatoUsd(totalUsd)}`;
+
+      btnWa.href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+    }
+
+    inMaterial.addEventListener('change', () => {
+      poblarTamanos();
+    });
+
+    inImpresion.addEventListener('change', () => {
+      panel.classList.toggle('activo', inImpresion.checked);
+    });
+
+    btnAgregar.addEventListener('click', () => {
+      const material = inMaterial.value;
+      const tamano = inTamano.value;
+      const cantidad = Math.max(1, parseInt(inCantImp.value) || 1);
+      const precioUnit = precioUnitario(material, tamano);
+
+      items.push({ material, tamano, cantidad, precioUnit });
+      renderItems();
+      calcular();
+
+      // reset cantidad
+      inCantImp.value = 1;
+    });
+
+    inCantidad.addEventListener('input', calcular);
+
+    poblarTamanos();
+    renderItems();
+    calcular();
+  }
+
+  /* ================= NAVEGACIÓN ================= */
+  const menu = document.getElementById('menu');
+  const vistaServicio = document.getElementById('vistaServicio');
+  const servicioTitulo = document.getElementById('servicioTitulo');
+  const servicioDescripcion = document.getElementById('servicioDescripcion');
+  const servicioCuerpo = document.getElementById('servicioCuerpo');
+  const btnVolver = document.getElementById('btnVolver');
+
+  document.querySelectorAll('.card-opcion').forEach(opcion => {
+    opcion.addEventListener('click', () => {
+      const clave = opcion.dataset.servicio;
+      const data = servicios[clave];
+      if(!data) return;
+
+      servicioTitulo.textContent = data.titulo;
+      servicioDescripcion.textContent = data.descripcion;
+
+      let html = data.cuerpo;
+      if(data.cotizador){
+        html += construirCotizador(clave);
+      }
+      servicioCuerpo.innerHTML = html;
+
+      if(data.cotizador){
+        const cont = servicioCuerpo.querySelector('.cotizador');
+        inicializarCotizador(cont, data.titulo);
+      }
+
+      menu.style.display = 'none';
+      vistaServicio.classList.add('activa');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  btnVolver.addEventListener('click', () => {
+    vistaServicio.classList.remove('activa');
+    menu.style.display = 'grid';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
